@@ -1,100 +1,14 @@
 <!doctype html>
 <html lang="mn">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f7f4">
     <meta name="description" content="Орлого, зарлагаа бүртгэж, хувийн санхүүгээ төлөвлөөрэй.">
-    <title>Хувийн санхүү</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
+    <title>Миний санхүү</title>
   </head>
   <body>
-    <main class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="#" aria-label="Хувийн санхүү - нүүр">
-          <span class="brand-mark" aria-hidden="true">₮</span>
-          <span>Миний санхүү</span>
-        </a>
-        <p class="topbar-note">Өдөр бүр бага багаар</p>
-      </header>
-
-      <section class="welcome" aria-labelledby="page-title">
-        <p class="eyebrow">САНХҮҮГИЙН ТОЙМ</p>
-        <h1 id="page-title">Мөнгөө мэд, зорилгоо биелүүл.</h1>
-        <p>Өнөөдрийн бүртгэл тань маргаашийн зөв төлөвлөгөө болно.</p>
-      </section>
-
-      <section class="summary-grid" aria-label="Санхүүгийн тойм">
-        <article class="summary-card balance-card">
-          <p>Одоогийн үлдэгдэл</p>
-          <strong id="balance">₮0</strong>
-          <span>Нийт орлогоос нийт зарлагыг хасав</span>
-        </article>
-        <article class="summary-card">
-          <p><span class="summary-icon income-icon" aria-hidden="true">↗</span> Нийт орлого</p>
-          <strong id="income-total">₮0</strong>
-          <span>Бүртгэсэн бүх орлого</span>
-        </article>
-        <article class="summary-card">
-          <p><span class="summary-icon expense-icon" aria-hidden="true">↙</span> Нийт зарлага</p>
-          <strong id="expense-total">₮0</strong>
-          <span>Бүртгэсэн бүх зарлага</span>
-        </article>
-      </section>
-
-      <div class="content-grid">
-        <section class="panel form-panel" aria-labelledby="form-title">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">ШИНЭ БҮРТГЭЛ</p>
-              <h2 id="form-title">Гүйлгээ нэмэх</h2>
-            </div>
-            <span class="heading-mark" aria-hidden="true">＋</span>
-          </div>
-          <form id="transaction-form">
-            <label for="description">Тайлбар</label>
-            <input id="description" name="description" type="text" maxlength="60" placeholder="Жишээ нь: Цалингийн орлого" required>
-
-            <div class="field-row">
-              <div>
-                <label for="amount">Дүн (₮)</label>
-                <input id="amount" name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0" required>
-              </div>
-              <div>
-                <label for="type">Төрөл</label>
-                <select id="type" name="type">
-                  <option value="expense">Зарлага</option>
-                  <option value="income">Орлого</option>
-                </select>
-              </div>
-            </div>
-
-            <label for="category">Ангилал</label>
-            <select id="category" name="category"></select>
-
-            <label for="date">Огноо</label>
-            <input id="date" name="date" type="date" required>
-
-            <button class="primary-button" type="submit">Бүртгэл нэмэх <span aria-hidden="true">→</span></button>
-            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
-          </form>
-        </section>
-
-        <section class="panel transactions-panel" aria-labelledby="transactions-title">
-          <div class="panel-heading transactions-heading">
-            <div>
-              <p class="eyebrow">ТҮҮХ</p>
-              <h2 id="transactions-title">Сүүлийн бүртгэлүүд</h2>
-            </div>
-            <span id="transaction-count" class="count-badge">0 бүртгэл</span>
-          </div>
-          <div id="transaction-list" class="transaction-list"></div>
-          <p id="empty-state" class="empty-state">Одоогоор бүртгэл алга. Эхний гүйлгээгээ нэмээрэй.</p>
-        </section>
-      </div>
-
-      <footer>Таны санхүүгийн мэдээлэл энэ төхөөрөмжид хадгалагдана.</footer>
-    </main>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
