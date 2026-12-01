@@ -19,6 +19,8 @@
 
 GitHub repository-ийн **Settings → Pages → Build and deployment → Source** хэсэгт **GitHub Actions**-ийг сонгоно. `main` руу push хийхэд `.github/workflows/pages.yml` аппыг GitHub Pages-д нийтэлнэ.
 
+Аппын хаяг: https://binderyaoo.github.io/random/
+
 ## Өгөгдлийн тухай
 
 Бүртгэлүүд зөвхөн тухайн browser болон төхөөрөмжид хадгалагдана; өөр төхөөрөмжтэй синк хийхгүй. Browser-ийн өгөгдлийг цэвэрлэхээс өмнө шаардлагатай бүртгэлээ тусад нь хадгална уу.
