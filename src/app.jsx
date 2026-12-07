@@ -22,12 +22,25 @@ function todayAsLocalDate() {
   return `${today.getFullYear()}-${month}-${day}`;
 }
 
+function getAuthErrorMessage(error) {
+  const errorMessage = error instanceof Error ? error.message : "";
+  if (
+    error?.status === 429 ||
+    error?.code === "email_rate_limit_exceeded" ||
+    /rate.?limit|too many requests/i.test(errorMessage)
+  ) {
+    return "Баталгаажуулах имэйлийг хэт олон удаа хүссэн байна. Одоохондоо дахин бүртгүүлэх гэж бүү оролдоорой. Түр хүлээгээд имэйлийн Inbox болон Spam хавтсаа шалгана уу. Бүртгэл үүссэн байж магадгүй тул дараа нь “Нэвтрэх” хэсгээс оролдоорой.";
+  }
+  return errorMessage || "Нэвтрэх үед алдаа гарлаа.";
+}
+
 export function App() {
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [transactions, setTransactions] = useState([]);
   const [transactionsLoading, setTransactionsLoading] = useState(false);
   const [authMode, setAuthMode] = useState("signin");
+  const [authSubmitting, setAuthSubmitting] = useState(false);
   const [authMessage, setAuthMessage] = useState("");
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
@@ -94,7 +107,9 @@ export function App() {
 
   async function handleAuth(event) {
     event.preventDefault();
+    if (authSubmitting) return;
     setAuthMessage("");
+    setAuthSubmitting(true);
     const formData = new FormData(event.currentTarget);
     const email = String(formData.get("email") || "").trim();
     const password = String(formData.get("password") || "");
@@ -108,12 +123,14 @@ export function App() {
         : await supabase.auth.signInWithPassword({ email, password });
 
       if (result.error) {
-        setAuthMessage(result.error.message);
+        setAuthMessage(getAuthErrorMessage(result.error));
       } else if (authMode === "signup" && !result.data.session) {
         setAuthMessage("Бүртгэл үүслээ. Имэйлээ шалгаад хаягаа баталгаажуулна уу.");
       }
     } catch (error) {
-      setAuthMessage(error instanceof Error ? error.message : "Нэвтрэх үед алдаа гарлаа.");
+      setAuthMessage(getAuthErrorMessage(error));
+    } finally {
+      setAuthSubmitting(false);
     }
   }
 
@@ -206,14 +223,16 @@ export function App() {
             <input className="field -mt-2" id="email" name="email" type="email" autoComplete="email" required />
             <label className="block text-sm font-semibold text-slate-700" htmlFor="password">Нууц үг</label>
             <input className="field -mt-2" id="password" name="password" type="password" autoComplete={authMode === "signin" ? "current-password" : "new-password"} minLength="8" required />
-            <button className="primary-button w-full" type="submit">
-              {authMode === "signin" ? "Нэвтрэх" : "Бүртгүүлэх"} <span aria-hidden="true">→</span>
+            <button className="primary-button w-full disabled:cursor-wait disabled:opacity-70" type="submit" disabled={authSubmitting}>
+              {authSubmitting ? "Түр хүлээнэ үү..." : authMode === "signin" ? "Нэвтрэх" : "Бүртгүүлэх"}
+              {!authSubmitting && <span aria-hidden="true">→</span>}
             </button>
           </form>
           {authMessage && <p className="mt-4 text-sm text-rose-700" role="status">{authMessage}</p>}
           <button
             className="mt-5 text-sm font-semibold text-emerald-800 underline-offset-4 hover:underline"
             type="button"
+            disabled={authSubmitting}
             onClick={() => {
               setAuthMessage("");
               setAuthMode(authMode === "signin" ? "signup" : "signin");
