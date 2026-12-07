@@ -32,11 +32,20 @@
 cp .env.example .env
 ```
 
-`.env` файлын Supabase URL болон publishable/anon key-ийн дөрвөн утгыг өөрийн project-ийн утгаар солино. `SUPABASE_*` нь Node серверт, `VITE_SUPABASE_*` нь browser дахь нэвтрэх хэсэгт хэрэглэгдэнэ. Ижил утгыг хоёуланд нь оруулна.
+`.env` файл дахь `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` утгууд одоогоор `.env.example`-д бөглөгдсөн Supabase project-ийг зааж байна. Өөр project хэрэглэж байгаа бол өөрийн project-ийн URL болон publishable/хуучин `anon` key-ээр дөрвүүлэнг нь шинэчилнэ. `SUPABASE_*` нь Node серверт, `VITE_SUPABASE_*` нь browser дахь нэвтрэх хэсэгт хэрэглэгддэг тул хоёуланд нь ижил URL/key оруулна.
 
 > **Нууц түлхүүрийн дүрэм:** `service_role` эсвэл secret key-г `.env`-ийн ямар ч `VITE_` тохиргоонд бүү хий. `VITE_` утга browser-д харагддаг. Бодит банкны нэвтрэх мэдээлэл болон бодит гүйлгээ оруулахгүй; эхлээд зохиомол жишээ өгөгдлөөр турш.
 
 ### 4. Суулгаж ажиллуулах
+
+`npm: command not found` гэж гарвал таны компьютерт Node.js/npm хараахан суусангүй эсвэл VS Code терминал шинэчлэгдээгүй байна. macOS-д [Node.js 22 LTS installer](https://nodejs.org/en/download/) татаж суулгаад VS Code-ийг бүрэн хааж нээнэ. Дараа нь шинэ терминалд:
+
+```sh
+node --version
+npm --version
+```
+
+Хоёул хувилбарын дугаар харуулсны дараа төслийн хавтсандаа:
 
 ```sh
 npm ci
@@ -56,9 +65,15 @@ npm run build
 
 Node сервер production горимд `dist/` frontend болон `/api` endpoint-уудыг нэг серверээс өгнө. Сервер байрлуулах орчинд `NODE_ENV=production`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` болон frontend build хийх үед `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` утгуудыг тохируулна. Frontend-ийг тусдаа домэйнд байрлуулах бол backend дээр `CLIENT_ORIGIN`-ийг зөв frontend URL болгон тохируулна.
 
-## GitHub Pages-ийн тухай
+## GitHub Pages-д нийтлэх
 
-GitHub Pages нь зөвхөн статик frontend файлууд байршуулдаг тул Express/Node backend-ийг ажиллуулж чадахгүй. Өгөгдөл хадгалалттай бүтэн апп нийтлэх бол Node сервер ажиллуулдаг hosting хэрэгтэй. Backend-ийг тусдаа серверт байрлуулбал frontend build хийхэд `VITE_API_URL`-ийг тухайн API хаягаар тохируулна. Репозиторын Pages workflow-г энэ шалтгаанаар устгасан; ажилладаг backend хаяггүй frontend-ийг нийтлэх нь ашиглах боломжгүй хувилбар үүсгэнэ.
+`.github/workflows/pages.yml` `main` салбарын push бүрт React frontend-ийг build хийгээд GitHub Pages-д нийтэлнэ. Repository **Settings → Pages → Build and deployment → Source** хэсэгт **GitHub Actions** сонгосон байх шаардлагатай.
+
+Frontend build хийхдээ workflow `.env.example`-ээс Supabase-ийн public project URL болон publishable key-г уншина. Publishable key нь browser-д нийтэд харагддаг бөгөөд service role key биш эсэхийг нягтал. Backend-ээ тусад нь байршуулсан бол API серверийн URL-ийг repository-ийн **Settings → Secrets and variables → Actions → Variables** хэсэгт `VITE_API_URL` нэрээр (`/api` төгсгөлтэй) оруул.
+
+**GitHub Pages зөвхөн статик frontend байршуулдаг. Node/Express серверийг асаахгүй.** Иймээс GitHub Pages дээр сайт харагдаж болох боловч гүйлгээ нэмэх/унших/устгахын тулд Node API-г тусдаа hosting дээр ажиллуулж, API серверийн `CLIENT_ORIGIN`-д `https://binderyaoo.github.io`-г зөвшөөрөх хэрэгтэй. Backend URL байхгүй бол frontend API хүсэлт амжилтгүй болох нь хэвийн.
+
+Нийтлэх хаяг: https://binderyaoo.github.io/random/
 
 ## Binderya-тай хамт сурах нь
 
