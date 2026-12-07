@@ -1,6 +1,6 @@
 import { supabase } from "./supabase.js";
 
-const apiBaseUrl = import.meta.env.VITE_API_URL || "";
+const apiBaseUrl = import.meta.env.VITE_API_URL || "/api";
 
 export async function apiRequest(path, options = {}) {
   if (!supabase) {
