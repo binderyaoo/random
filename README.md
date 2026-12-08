@@ -71,9 +71,9 @@ Node сервер production горимд `dist/` frontend болон `/api` end
 
 `.github/workflows/pages.yml` `main` салбарын push бүрт React frontend-ийг build хийгээд GitHub Pages-д нийтэлнэ. Repository **Settings → Pages → Build and deployment → Source** хэсэгт **GitHub Actions** сонгосон байх шаардлагатай.
 
-Frontend build хийхдээ workflow `.env.example`-ээс Supabase-ийн public project URL болон publishable key-г уншина. Publishable key нь browser-д нийтэд харагддаг бөгөөд service role key биш эсэхийг нягтал. Backend-ээ тусад нь байршуулсан бол API серверийн URL-ийг repository-ийн **Settings → Secrets and variables → Actions → Variables** хэсэгт `VITE_API_URL` нэрээр (`/api` төгсгөлтэй) оруул.
+Frontend build хийхдээ workflow `.env.example`-ээс Supabase-ийн public project URL болон publishable key-г уншина. Publishable key нь browser-д нийтэд харагддаг бөгөөд service role key биш эсэхийг нягтал.
 
-**GitHub Pages зөвхөн статик frontend байршуулдаг. Node/Express серверийг асаахгүй.** Иймээс GitHub Pages дээр сайт харагдаж болох боловч гүйлгээ нэмэх/унших/устгахын тулд Node API-г тусдаа hosting дээр ажиллуулж, API серверийн `CLIENT_ORIGIN`-д `https://binderyaoo.github.io`-г зөвшөөрөх хэрэгтэй. Backend URL байхгүй бол frontend API хүсэлт амжилтгүй болох нь хэвийн.
+Frontend нь нэвтэрсэн хэрэглэгчийн Supabase session-оор `transactions` хүснэгтэд шууд ханддаг. Гүйлгээний хүснэгтийн RLS бодлого хэрэглэгч бүр зөвхөн өөрийн мөрийг харах, нэмэх, устгахыг зөвшөөрнө. Иймээс GitHub Pages дээр гүйлгээнд зориулж Node API тусад нь ажиллуулах шаардлагагүй, мөн `/api/transactions` хүсэлт явуулахгүй. Node/Express серверийг локал хөгжүүлэлтийн API жишээ болон цаашдын server-side боломжуудад үлдээсэн.
 
 Нийтлэх хаяг: https://binderyaoo.github.io/random/
 

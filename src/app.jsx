@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { apiRequest } from "./lib/api.js";
 import { isSupabaseConfigured, supabase } from "./lib/supabase.js";
 
 const categories = {
@@ -80,14 +79,27 @@ export function App() {
 
     let active = true;
     setTransactionsLoading(true);
-    apiRequest("/transactions")
-      .then((items) => {
-        if (active) setTransactions(items);
+    supabase
+      .from("transactions")
+      .select("id, description, amount, transaction_type, category, transaction_date, created_at")
+      .order("transaction_date", { ascending: false })
+      .order("created_at", { ascending: false })
+      .limit(200)
+      .then(({ data, error }) => {
+        if (active) {
+          if (error) {
+            setTransactions([]);
+            setMessage(error.message);
+            setIsError(true);
+          } else {
+            setTransactions(data.map(toClientTransaction));
+          }
+        }
       })
       .catch((error) => {
         if (active) {
           setTransactions([]);
-          setMessage(error.message);
+          setMessage(error instanceof Error ? error.message : "Бүртгэл ачаалахад алдаа гарлаа.");
           setIsError(true);
         }
       })
@@ -141,24 +153,28 @@ export function App() {
     setIsError(false);
     const formData = new FormData(form);
     try {
-      const created = await apiRequest("/transactions", {
-        method: "POST",
-        body: JSON.stringify({
+      const { data, error } = await supabase
+        .from("transactions")
+        .insert({
+          user_id: session.user.id,
           description: String(formData.get("description") || "").trim(),
           amount: Number(formData.get("amount")),
-          type,
+          transaction_type: type,
           category: String(formData.get("category") || ""),
-          date,
-        }),
-      });
-      setTransactions((current) => [created, ...current]);
+          transaction_date: date,
+        })
+        .select("id, description, amount, transaction_type, category, transaction_date, created_at")
+        .single();
+      if (error) throw error;
+
+      setTransactions((current) => [toClientTransaction(data), ...current]);
       form.reset();
       setType("expense");
       setDate(todayAsLocalDate());
       setMessage("Бүртгэл амжилттай нэмэгдлээ.");
     } catch (error) {
       setIsError(true);
-      setMessage(error.message);
+      setMessage(error instanceof Error ? error.message : "Бүртгэл нэмэхэд алдаа гарлаа.");
     }
   }
 
@@ -166,12 +182,20 @@ export function App() {
     setMessage("");
     setIsError(false);
     try {
-      await apiRequest(`/transactions/${id}`, { method: "DELETE" });
+      const { data, error } = await supabase
+        .from("transactions")
+        .delete()
+        .eq("id", id)
+        .select("id")
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("Бүртгэл олдсонгүй.");
+
       setTransactions((current) => current.filter((item) => item.id !== id));
       setMessage("Бүртгэлийг устгалаа.");
     } catch (error) {
       setIsError(true);
-      setMessage(error.message);
+      setMessage(error instanceof Error ? error.message : "Бүртгэл устгахад алдаа гарлаа.");
     }
   }
 
@@ -370,4 +394,15 @@ function SummaryCard({ title, amount, note, featured = false, symbol }) {
       <span className={`mt-1 block text-[10px] ${featured ? "text-white/60" : "text-slate-400"}`}>{note}</span>
     </article>
   );
+}
+
+function toClientTransaction(row) {
+  return {
+    id: row.id,
+    description: row.description,
+    amount: Number(row.amount),
+    type: row.transaction_type,
+    category: row.category,
+    date: row.transaction_date,
+  };
 }
