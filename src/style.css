@@ -8,8 +8,8 @@
 
 :root {
   font-family: "DM Sans", Arial, sans-serif;
-  color: #17231f;
-  background: #f5f7f4;
+  color: #29ebaa;
+  background: #02cdf6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -20,7 +20,7 @@ body {
   margin: 0;
   background:
     radial-gradient(ellipse at 82% 3%, rgb(201 230 207 / 38%), transparent 28rem),
-    #f5f7f4;
+    #a7246e;
 }
 
 button,
@@ -42,18 +42,18 @@ select {
 }
 
 .field::placeholder {
-  color: #a7afaa;
+  color: #bca7ea;
 }
 
 .field:focus {
-  border-color: #72a98a;
+  border-color: #8572a9;
   box-shadow: 0 0 0 3px rgb(23 107 74 / 10%);
 }
 
 .panel {
   border: 1px solid #e7ebe7;
   border-radius: 1rem;
-  background: rgb(255 255 255 / 90%);
+  background: rgba(255, 255, 255, 0.9);
   padding: 1.25rem;
   box-shadow: var(--shadow-card);
 }
